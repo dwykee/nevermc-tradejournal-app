@@ -35,7 +35,7 @@
         }
     </script>
 
-    <style>
+    <>
         /* hallmark-v2: cobalt-liquid-glass | inter-scale | floor-compliant */
         :root {
             --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -76,7 +76,7 @@
 
         /* Hide scrollbars cleanly on horizontal mobile tracks */
         .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .no-scrollbar { -ms-overflow-: none; scrollbar-width: none; }
 
         /* ── Responsive Display & Editorial Typography ─────────────────────── */
         .display-hero {
@@ -166,7 +166,7 @@
             border-color: rgba(255, 255, 255, 0.34);
         }
 
-        /* True Translucent Apple-Style Liquid Glass Surface + 3D Tilt */
+        /* True Translucent Apple- Liquid Glass Surface + 3D Tilt */
         .liquid-glass {
             --mx: 50%;
             --my: 0%;
@@ -186,7 +186,7 @@
                 inset 1px 0 0 0 rgba(170, 196, 255, 0.14),
                 inset 0 -1px 0 0 rgba(124, 106, 255, 0.20);
             transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
-            transform-style: preserve-3d;
+            transform-: preserve-3d;
             transition:
                 box-shadow 0.4s ease,
                 transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -441,6 +441,32 @@
             [data-morph-card]::before { display: none !important; }
             .liquid-glass, .pill-btn, .pill-btn::after { transition: none !important; }
             html { scroll-behavior: auto; }
+        }
+        @supports (-webkit-touch-callout: none) {
+          .js-anim [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+        
+          .liquid-glass[style*="perspective"] { perspective: none !important; }
+          .marquee-3d-plane { transform: none !important; }
+          .marquee-col figure {
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+            background: #0e1424 !important;
+          }
+          .marquee-track-v { will-change: auto !important; }
+        
+          .liquid-glass {
+            transform: none !important;
+            transform-style: flat !important;
+            -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+            backdrop-filter: blur(16px) saturate(150%) !important;
+          }
+          .liquid-nav-pill, .liquid-badge, .pill-btn-glass {
+            -webkit-backdrop-filter: blur(12px) !important;
+            backdrop-filter: blur(12px) !important;
+          }
+        
+          .orb-a, .orb-b { animation: none !important; will-change: auto !important; filter: blur(50px) !important; }
+          .float-art, .chip-float, .chip-float-delay, .ready-waves > use { animation: none !important; will-change: auto !important; }
         }
     </style>
 </head>
