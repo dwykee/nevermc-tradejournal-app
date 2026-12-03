@@ -171,6 +171,14 @@
             animation: rowIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.45s) both;
         }
 
+        @media (max-width: 1024px) {
+            .auth-panel-right {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                box-shadow: none !important;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .showcase-fade-1, .showcase-fade-2, .showcase-glow-anim,
             .ring-breathe-1, .ring-breathe-2, .ring-orbit,

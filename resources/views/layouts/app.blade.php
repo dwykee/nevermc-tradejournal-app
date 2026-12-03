@@ -309,6 +309,25 @@
             transform: scale(0.98);
         }
 
+        @media (max-width: 1024px), (hover: none) {
+            body { background-attachment: scroll; }
+            .liquid-orb-a, .liquid-orb-b { animation: none !important; }
+            .liquid-glass, .liquid-glass-subtle {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                background: linear-gradient(155deg, rgba(26, 32, 48, 0.88) 0%, rgba(15, 19, 30, 0.94) 100%) !important;
+            }
+            .liquid-glass-chrome {
+                backdrop-filter: blur(12px) saturate(150%) !important;
+                -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
+            }
+            .liquid-pill {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                background: rgba(24, 30, 44, 0.85) !important;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .liquid-orb-a, .liquid-orb-b, .liquid-enter, .liquid-sheet-enter { animation: none !important; }
             .liquid-glass, .liquid-glass-subtle, .liquid-btn-primary, .stat-card, .nav-link { transition: none !important; }
@@ -333,10 +352,9 @@
 </head>
 <body class="min-h-screen flex bg-surface">
 
-    {{-- ── Ambient Liquid Light Orbs ─────────────────────────────────────────── --}}
-    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-        <div class="liquid-orb-a absolute -top-24 -left-16 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-[#3D63FF]/[0.11] blur-[90px]"></div>
-        <div class="liquid-orb-b absolute top-1/4 -right-24 w-72 h-72 sm:w-[26rem] sm:h-[26rem] rounded-full bg-[#7c6aff]/[0.09] blur-[95px]"></div>
+    {{-- ── Ambient Liquid Light (Zero-cost radial gradient on mobile & desktop) ── --}}
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true"
+         style="background: radial-gradient(480px circle at 10% 8%, rgba(61,99,255,0.13), transparent 65%), radial-gradient(440px circle at 92% 30%, rgba(124,106,255,0.10), transparent 65%);">
     </div>
 
     {{-- ── Mobile Drawer Backdrop ───────────────────────────────────────────── --}}
@@ -531,43 +549,46 @@
             }
         }
 
-        // iPhone-style specular light tracking on liquid glass cards
-        document.addEventListener('pointermove', (e) => {
-            const card = e.target.closest('.liquid-glass, .liquid-glass-subtle');
-            if (!card) return;
-            const rect = card.getBoundingClientRect();
-            const x = ((e.clientX - rect.left) / rect.width) * 100;
-            const y = ((e.clientY - rect.top) / rect.height) * 100;
-            card.style.setProperty('--mx', x.toFixed(1) + '%');
-            card.style.setProperty('--my', y.toFixed(1) + '%');
-        }, { passive: true });
-
-        // Gel-pull physics (inspired by PULL in liquid-glass engine.ts)
-        (function initGlassPull() {
-            let activeEl = null, startX = 0, startY = 0;
-            document.addEventListener('pointerdown', (e) => {
-                const el = e.target.closest('.liquid-btn-primary, .liquid-pill');
-                if (!el) return;
-                activeEl = el;
-                startX = e.clientX;
-                startY = e.clientY;
-            });
+        // Desktop-only specular light tracking + gel-pull (Zero touch/scroll overhead on iPhone)
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
             document.addEventListener('pointermove', (e) => {
-                if (!activeEl) return;
-                const dx = Math.max(-5, Math.min(5, (e.clientX - startX) * 0.18));
-                const dy = Math.max(-4, Math.min(4, (e.clientY - startY) * 0.18));
-                activeEl.style.setProperty('--pull-x', dx.toFixed(2) + 'px');
-                activeEl.style.setProperty('--pull-y', dy.toFixed(2) + 'px');
+                if (e.pointerType !== 'mouse') return;
+                const card = e.target.closest('.liquid-glass, .liquid-glass-subtle');
+                if (!card) return;
+                const rect = card.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                card.style.setProperty('--mx', x.toFixed(1) + '%');
+                card.style.setProperty('--my', y.toFixed(1) + '%');
             }, { passive: true });
-            const release = () => {
-                if (!activeEl) return;
-                activeEl.style.setProperty('--pull-x', '0px');
-                activeEl.style.setProperty('--pull-y', '0px');
-                activeEl = null;
-            };
-            document.addEventListener('pointerup', release);
-            document.addEventListener('pointercancel', release);
-        })();
+
+            (function initGlassPull() {
+                let activeEl = null, startX = 0, startY = 0;
+                document.addEventListener('pointerdown', (e) => {
+                    if (e.pointerType !== 'mouse') return;
+                    const el = e.target.closest('.liquid-btn-primary, .liquid-pill');
+                    if (!el) return;
+                    activeEl = el;
+                    startX = e.clientX;
+                    startY = e.clientY;
+                });
+                document.addEventListener('pointermove', (e) => {
+                    if (!activeEl) return;
+                    const dx = Math.max(-5, Math.min(5, (e.clientX - startX) * 0.18));
+                    const dy = Math.max(-4, Math.min(4, (e.clientY - startY) * 0.18));
+                    activeEl.style.setProperty('--pull-x', dx.toFixed(2) + 'px');
+                    activeEl.style.setProperty('--pull-y', dy.toFixed(2) + 'px');
+                }, { passive: true });
+                const release = () => {
+                    if (!activeEl) return;
+                    activeEl.style.setProperty('--pull-x', '0px');
+                    activeEl.style.setProperty('--pull-y', '0px');
+                    activeEl = null;
+                };
+                document.addEventListener('pointerup', release);
+                document.addEventListener('pointercancel', release);
+            })();
+        }
 
         // Travelling glass lens indicator for [data-glass-tabs]
         function positionGlassLens(container, target) {

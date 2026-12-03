@@ -129,9 +129,34 @@
             50%      { transform: translate3d(0, -7px, 0); }
         }
 
-        .orb-a { animation: orbFloatA 18s ease-in-out infinite; will-change: transform; }
-        .orb-b { animation: orbFloatB 22s ease-in-out infinite; will-change: transform; }
-        .float-art { animation: gentleBob 6s ease-in-out infinite; will-change: transform; }
+        .orb-a { animation: orbFloatA 18s ease-in-out infinite; }
+        .orb-b { animation: orbFloatB 22s ease-in-out infinite; }
+        .float-art { animation: gentleBob 6s ease-in-out infinite; }
+
+        /* Mobile / Touch Performance Mode (iPhone / iOS Safari 60fps) */
+        @media (max-width: 1024px), (hover: none) {
+            .orb-a, .orb-b, .float-art, .chip-float, .chip-float-delay {
+                animation: none !important;
+            }
+            .liquid-glass {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                background:
+                    radial-gradient(130% 65% at 50% -12%, rgba(255, 255, 255, 0.13), transparent 58%),
+                    linear-gradient(155deg, rgba(28, 36, 58, 0.88) 0%, rgba(15, 20, 34, 0.94) 100%) !important;
+                transform: none !important;
+                transform-style: flat !important;
+            }
+            .liquid-badge, .pill-btn-glass {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(20, 26, 44, 0.85)) !important;
+            }
+            .liquid-nav-pill {
+                backdrop-filter: blur(12px) saturate(160%) !important;
+                -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+            }
+        }
 
         /* Full-Bleed Cobalt Liquid Band (Hero & Bottom Closing CTA) */
         .liquid-band-cobalt {
@@ -476,11 +501,9 @@
     {{-- Top Liquid Scroll Progress Hairline --}}
     <div id="scrollProgressBar" aria-hidden="true"></div>
 
-    {{-- Ambient Liquid Refraction Orbs (Provides luminous color behind all Liquid Glass surfaces) --}}
-    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-        <div class="orb-a absolute top-[34%] -left-24 w-[24rem] sm:w-[36rem] h-[24rem] sm:h-[36rem] rounded-full bg-[var(--color-cobalt)]/[0.22] blur-[120px] sm:blur-[140px]"></div>
-        <div class="orb-b absolute top-[62%] -right-24 w-[22rem] sm:w-[34rem] h-[22rem] sm:h-[34rem] rounded-full bg-[var(--color-violet)]/[0.20] blur-[120px] sm:blur-[140px]"></div>
-        <div class="orb-a absolute bottom-[8%] left-[12%] w-[20rem] sm:w-[30rem] h-[20rem] sm:h-[30rem] rounded-full bg-[var(--color-win)]/[0.14] blur-[115px] sm:blur-[135px]"></div>
+    {{-- Ambient Liquid Glow (Zero-cost radial gradients instead of GPU-heavy blur-[140px]) --}}
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true"
+         style="background: radial-gradient(520px circle at 12% 38%, rgba(61,99,255,0.18), transparent 65%), radial-gradient(480px circle at 88% 66%, rgba(124,106,255,0.15), transparent 65%), radial-gradient(420px circle at 22% 92%, rgba(52,211,153,0.10), transparent 65%);">
     </div>
 
 {{-- ── FLOATING PILL NAVIGATION (Desktop 3-Pill + Unified Concentric Mobile Pill) ── --}}
@@ -960,12 +983,12 @@
                     <div class="absolute inset-0 flex items-center justify-center">
                         <div class="marquee-3d-plane flex flex-row items-center gap-2.5 sm:gap-3.5">
                         @foreach($marqueeCols as $idx => $col)
-                            <div class="marquee-col {{ $idx === 3 ? 'hidden sm:flex' : 'flex' }} flex-col overflow-hidden [--gap:0.7rem] sm:[--gap:0.85rem]"
+                            <div class="marquee-col {{ $idx >= 2 ? 'hidden sm:flex' : 'flex' }} flex-col overflow-hidden [--gap:0.7rem] sm:[--gap:0.85rem]"
                                  style="--duration: {{ $col['duration'] }}; gap: var(--gap);">
-                                @for($r = 0; $r < 3; $r++)
+                                @for($r = 0; $r < 2; $r++)
                                     <div class="marquee-track-v {{ $col['reverse'] ? 'is-reverse' : '' }}" aria-hidden="{{ $r > 0 ? 'true' : 'false' }}">
                                         @foreach($col['items'] as $review)
-                                            <figure class="w-[154px] sm:w-[214px] rounded-[18px] sm:rounded-[20px] border border-white/[0.15] bg-[#0e1424]/80 backdrop-blur-xl p-3 sm:p-3.5 shadow-[0_12px_30px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.22)]">
+                                            <figure class="w-[154px] sm:w-[214px] rounded-[18px] sm:rounded-[20px] border border-white/[0.14] bg-[#0e1424]/95 p-3 sm:p-3.5 shadow-[0_10px_24px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.20)]">
                                                 <div class="flex items-center gap-2 sm:gap-2.5">
                                                     <span class="grid h-7 w-7 sm:h-8 sm:w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br {{ $review['accent'] }} text-[10px] sm:text-[11px] font-semibold text-white shadow-sm">
                                                         {{ $review['initials'] }}
@@ -1098,10 +1121,14 @@
             items.forEach(el => io.observe(el));
         })();
 
-        // Cursor-Tracking Specular Reflection + 3D Perspective Tilt on Liquid Glass Cards
+        // Cursor-Tracking Specular Reflection + 3D Perspective Tilt (Desktop Mouse Only — Zero Overhead on iOS Touch)
         (function () {
+            const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
             const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!isFinePointer) return;
+
             document.addEventListener('pointermove', (e) => {
+                if (e.pointerType !== 'mouse') return;
                 const card = e.target.closest('.liquid-glass');
                 if (!card) return;
                 const rect = card.getBoundingClientRect();
@@ -1109,7 +1136,7 @@
                 const py = (e.clientY - rect.top) / rect.height;
                 card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
                 card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-                if (!prefersReduced && card.hasAttribute('data-tilt') && e.pointerType === 'mouse') {
+                if (!prefersReduced && card.hasAttribute('data-tilt')) {
                     const rx = ((0.5 - py) * 5).toFixed(2);
                     const ry = ((px - 0.5) * 5).toFixed(2);
                     card.style.setProperty('--rx', rx + 'deg');
@@ -1216,8 +1243,9 @@
             }, { passive: true });
         })();
 
-        // Magnetic Hover & Gel-Pull Spring Physics on Pill Buttons
+        // Magnetic Hover & Gel-Pull Spring Physics (Desktop Mouse Only — Never Blocks Mobile Taps)
         (function () {
+            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
             let activeEl = null, startX = 0, startY = 0;
 
             document.addEventListener('pointermove', (e) => {
