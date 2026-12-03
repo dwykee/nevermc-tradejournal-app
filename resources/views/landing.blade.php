@@ -35,7 +35,7 @@
         }
     </script>
 
-    <>
+    <style>
         /* hallmark-v2: cobalt-liquid-glass | inter-scale | floor-compliant */
         :root {
             --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
