@@ -1,0 +1,53 @@
+{
+  "duration": 30,
+  "lines": [
+    {
+      "i": 0,
+      "text": "Stop margin-call and start trading with real proof on NeverMC.",
+      "start": 0,
+      "end": 3.5
+    },
+    {
+      "i": 1,
+      "text": "Every execution, screenshot, mindset note, and account lives in one liquid glass workspace.",
+      "start": 3.5,
+      "end": 7.2
+    },
+    {
+      "i": 2,
+      "text": "Sign in to your account in seconds with a clean split-screen login.",
+      "start": 7.2,
+      "end": 11
+    },
+    {
+      "i": 3,
+      "text": "Track live Net P and L, win rate, profit factor, and your equity curve automatically.",
+      "start": 11,
+      "end": 15.2
+    },
+    {
+      "i": 4,
+      "text": "Log any trade in seconds, attach before and after chart proof, and save instantly.",
+      "start": 15.2,
+      "end": 19.2
+    },
+    {
+      "i": 5,
+      "text": "Review your monthly calendar heatmap and tag your trading mindset after every session.",
+      "start": 19.2,
+      "end": 23
+    },
+    {
+      "i": 6,
+      "text": "Manage funded, challenge, and personal accounts side by side with CSV import.",
+      "start": 23,
+      "end": 26.5
+    },
+    {
+      "i": 7,
+      "text": "NeverMC is ready when you are. Start your free journal today.",
+      "start": 26.5,
+      "end": 30
+    }
+  ]
+}

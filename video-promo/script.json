@@ -1,0 +1,14 @@
+{
+  "title": "NeverMC — Liquid Glass Trade Journal Showcase",
+  "music": "bed",
+  "lines": [
+    { "text": "Stop margin-call and start trading with real proof on NeverMC.", "caps": "STOP *MARGIN-CALL | TRADE WITH *PROOF", "dur": 3.5 },
+    { "text": "Every execution, screenshot, mindset note, and account lives in one liquid glass workspace.", "caps": "ONE *JOURNAL | ALL YOUR *EDGE", "dur": 3.7 },
+    { "text": "Sign in to your account in seconds with a clean split-screen login.", "caps": "SIGN IN | IN *SECONDS", "dur": 3.8 },
+    { "text": "Track live Net P and L, win rate, profit factor, and your equity curve automatically.", "caps": "LIVE *ANALYTICS | EQUITY *CURVE", "dur": 4.2 },
+    { "text": "Log any trade in seconds, attach before and after chart proof, and save instantly.", "caps": "LOG EVERY *TRADE | WITH *PROOF", "dur": 4.0 },
+    { "text": "Review your monthly calendar heatmap and tag your trading mindset after every session.", "caps": "SPOT *PATTERNS | MASTER *MINDSET", "dur": 3.8 },
+    { "text": "Manage funded, challenge, and personal accounts side by side with CSV import.", "caps": "EVERY *ACCOUNT | ONE *VIEW", "dur": 3.5 },
+    { "text": "NeverMC is ready when you are. Start your free journal today.", "caps": "READY WHEN | YOU *ARE!", "dur": 3.5 }
+  ]
+}

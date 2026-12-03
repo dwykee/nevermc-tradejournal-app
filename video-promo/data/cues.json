@@ -1,0 +1,61 @@
+{
+ "duration": 30,
+ "cues": [
+  {
+   "t": 2.3,
+   "type": "pop"
+  },
+  {
+   "t": 3.5,
+   "type": "whoosh"
+  },
+  {
+   "t": 7.2,
+   "type": "whoosh"
+  },
+  {
+   "t": 10.25,
+   "type": "pop"
+  },
+  {
+   "t": 11,
+   "type": "whoosh"
+  },
+  {
+   "t": 12.4,
+   "type": "sparkle"
+  },
+  {
+   "t": 15.2,
+   "type": "whoosh"
+  },
+  {
+   "t": 17.15,
+   "type": "pop"
+  },
+  {
+   "t": 17.4,
+   "type": "sparkle"
+  },
+  {
+   "t": 19.2,
+   "type": "whoosh"
+  },
+  {
+   "t": 20.55,
+   "type": "pop"
+  },
+  {
+   "t": 23,
+   "type": "whoosh"
+  },
+  {
+   "t": 26.5,
+   "type": "whoosh"
+  },
+  {
+   "t": 27,
+   "type": "sparkle"
+  }
+ ]
+}

@@ -1,55 +1,74 @@
 @extends('layouts.auth')
-@section('title', 'Register')
+@section('title', 'Sign Up')
+
+@section('top-action')
+<a href="{{ route('login') }}"
+   class="inline-flex items-center gap-1.5 text-[13px] font-medium text-white/65 transition hover:text-white">
+    <i class="ph ph-sign-in text-base"></i>
+    <span>Sign In</span>
+</a>
+@endsection
 
 @section('content')
-<div class="bg-white/[0.02] border border-white/[0.06] rounded-2xl p-8">
-    <h2 class="text-lg font-semibold text-white mb-1">Create account</h2>
-    <p class="text-sm text-white/40 mb-6">Join NeverMC Trading Journal</p>
+<div>
+    <h1 class="text-[32px] sm:text-[36px] font-medium tracking-[-0.035em] text-white mb-7">Sign Up</h1>
 
-    <form method="POST" action="{{ route('register.submit') }}" class="space-y-4">
+    @if($errors->any())
+    <div class="mb-5 flex items-center gap-2 rounded-full border border-[#f87171]/35 bg-[#f87171]/10 px-4 py-2.5 text-xs text-[#f87171]">
+        <i class="ph-bold ph-warning-circle text-sm shrink-0"></i>
+        <span>{{ $errors->first() }}</span>
+    </div>
+    @endif
+
+    <form method="POST" action="{{ route('register.submit') }}" class="space-y-3.5">
         @csrf
 
         <div>
-            <label class="block text-xs font-medium text-white/50 mb-1.5">Name</label>
-            <input type="text" name="name" value="{{ old('name') }}" required
-                   class="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-white/25 transition-colors focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
-                   placeholder="Your name">
+            <label for="name" class="sr-only">Full Name</label>
+            <input id="name" type="text" name="name" value="{{ old('name') }}" required autocomplete="name"
+                   class="auth-pill-input w-full rounded-full px-5 py-3.5 text-sm text-white placeholder-white/35"
+                   placeholder="Full name">
         </div>
 
         <div>
-            <label class="block text-xs font-medium text-white/50 mb-1.5">Email</label>
-            <input type="email" name="email" value="{{ old('email') }}" required
-                   class="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-white/25 transition-colors focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
-                   placeholder="you@example.com">
+            <label for="email" class="sr-only">Email</label>
+            <input id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="email"
+                   class="auth-pill-input w-full rounded-full px-5 py-3.5 text-sm text-white placeholder-white/35"
+                   placeholder="Email">
         </div>
 
-        <div>
-            <label class="block text-xs font-medium text-white/50 mb-1.5">Password</label>
-            <input type="password" name="password" required
-                   class="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-white/25 transition-colors focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
-                   placeholder="••••••••">
+        <div class="relative">
+            <label for="password" class="sr-only">Password</label>
+            <input id="password" type="password" name="password" required autocomplete="new-password"
+                   class="auth-pill-input w-full rounded-full pl-5 pr-12 py-3.5 text-sm text-white placeholder-white/35"
+                   placeholder="Password (min. 8 characters)">
+            <button type="button" onclick="togglePassword('password', 'regPwdIcon')" aria-label="Toggle password visibility"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 transition hover:text-white/80">
+                <i id="regPwdIcon" class="ph ph-eye-slash text-lg"></i>
+            </button>
         </div>
 
-        <div>
-            <label class="block text-xs font-medium text-white/50 mb-1.5">Confirm Password</label>
-            <input type="password" name="password_confirmation" required
-                   class="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-white/25 transition-colors focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none"
-                   placeholder="••••••••">
+        <div class="relative">
+            <label for="password_confirmation" class="sr-only">Confirm Password</label>
+            <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password"
+                   class="auth-pill-input w-full rounded-full pl-5 pr-12 py-3.5 text-sm text-white placeholder-white/35"
+                   placeholder="Confirm password">
+            <button type="button" onclick="togglePassword('password_confirmation', 'regConfirmIcon')" aria-label="Toggle confirm password visibility"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 transition hover:text-white/80">
+                <i id="regConfirmIcon" class="ph ph-eye-slash text-lg"></i>
+            </button>
         </div>
-
-        @if($errors->any())
-        <p class="text-xs text-red-400">{{ $errors->first() }}</p>
-        @endif
 
         <button type="submit"
-                class="w-full bg-brand-500 hover:bg-brand-400 text-white font-medium text-sm py-2.5 rounded-lg transition-colors mt-2">
-            Create account
+                class="auth-pill-cta mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-medium text-white">
+            <i class="ph-bold ph-user-plus text-base"></i>
+            <span>Create Account</span>
         </button>
     </form>
 
-    <p class="text-xs text-white/30 text-center mt-6">
+    <p class="mt-6 text-center text-xs text-white/45">
         Already have an account?
-        <a href="{{ route('login') }}" class="text-brand-400 hover:text-brand-300 transition-colors">Sign in</a>
+        <a href="{{ route('login') }}" class="font-medium text-[#aac4ff] transition hover:text-white">Sign In</a>
     </p>
 </div>
 @endsection
