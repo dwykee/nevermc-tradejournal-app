@@ -50,13 +50,13 @@ class TradeController extends Controller
         $commission = $validated['commission'] ?? 0;
         $netPnl     = $validated['gross_pnl'] - $commission;
 
-        // Simpan gambar ke storage/app/public/trades (butuh: php artisan storage:link)
+        // Simpan gambar ke disk aktif (FILESYSTEM_DISK: s3 untuk Supabase/Vercel, public untuk lokal)
         $beforePath = $request->hasFile('screenshot_before')
-            ? $request->file('screenshot_before')->store('trades', 'public')
+            ? $request->file('screenshot_before')->store('trades')
             : null;
 
         $afterPath = $request->hasFile('screenshot_after')
-            ? $request->file('screenshot_after')->store('trades', 'public')
+            ? $request->file('screenshot_after')->store('trades')
             : null;
 
         Trade::create([

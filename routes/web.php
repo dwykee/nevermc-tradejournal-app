@@ -203,7 +203,7 @@ Route::middleware('auth')->group(function () {
 
         $imagePath = null;
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('journal', 'public');
+            $imagePath = $request->file('image')->store('journal');
         }
 
         $content = collect([
@@ -231,7 +231,7 @@ Route::middleware('auth')->group(function () {
         $entry = \App\Models\JournalEntry::where('user_id', Auth::id())->findOrFail($id);
 
         if ($entry->image) {
-            \Illuminate\Support\Facades\Storage::disk('public')->delete($entry->image);
+            \Illuminate\Support\Facades\Storage::delete($entry->image);
         }
 
         $entry->delete();
@@ -347,9 +347,9 @@ Route::middleware('auth')->group(function () {
             'rating'            => $request->rating,
             'notes'             => $request->notes,
             'screenshot_before' => $request->hasFile('screenshot_before')
-                ? $request->file('screenshot_before')->store('trades', 'public') : null,
+                ? $request->file('screenshot_before')->store('trades') : null,
             'screenshot_after'  => $request->hasFile('screenshot_after')
-                ? $request->file('screenshot_after')->store('trades', 'public') : null,
+                ? $request->file('screenshot_after')->store('trades') : null,
         ]);
 
         return redirect()->route('trades.index')->with('success', 'Trade added successfully.');

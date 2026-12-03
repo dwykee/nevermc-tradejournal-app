@@ -51,8 +51,8 @@
                 <div>
                     <p class="text-[10px] uppercase tracking-wide text-white/30 mb-1.5">Before</p>
                     @if($trade->screenshot_before)
-                    <a href="{{ asset('storage/' . $trade->screenshot_before) }}" target="_blank">
-                        <img src="{{ asset('storage/' . $trade->screenshot_before) }}" alt="Before entry"
+                    <a href="{{ \Illuminate\Support\Facades\Storage::url($trade->screenshot_before) }}" target="_blank">
+                        <img src="{{ \Illuminate\Support\Facades\Storage::url($trade->screenshot_before) }}" alt="Before entry"
                              class="w-full h-40 object-cover rounded-lg border border-white/[0.06] hover:opacity-90 transition-opacity">
                     </a>
                     @else
@@ -62,8 +62,8 @@
                 <div>
                     <p class="text-[10px] uppercase tracking-wide text-white/30 mb-1.5">After</p>
                     @if($trade->screenshot_after)
-                    <a href="{{ asset('storage/' . $trade->screenshot_after) }}" target="_blank">
-                        <img src="{{ asset('storage/' . $trade->screenshot_after) }}" alt="After entry"
+                    <a href="{{ \Illuminate\Support\Facades\Storage::url($trade->screenshot_after) }}" target="_blank">
+                        <img src="{{ \Illuminate\Support\Facades\Storage::url($trade->screenshot_after) }}" alt="After entry"
                              class="w-full h-40 object-cover rounded-lg border border-white/[0.06] hover:opacity-90 transition-opacity">
                     </a>
                     @else

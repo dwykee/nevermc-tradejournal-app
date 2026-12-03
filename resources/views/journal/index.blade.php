@@ -60,8 +60,8 @@
                             <p class="text-xs text-white/40 mt-0.5">{{ optional($entry->date)->format('d M Y') }}</p>
 
                             @if($entry->image)
-                            <a href="{{ asset('storage/' . $entry->image) }}" target="_blank" class="block">
-                                <img src="{{ asset('storage/' . $entry->image) }}" alt="Journal image"
+                            <a href="{{ \Illuminate\Support\Facades\Storage::url($entry->image) }}" target="_blank" class="block">
+                                <img src="{{ \Illuminate\Support\Facades\Storage::url($entry->image) }}" alt="Journal image"
                                      class="mt-3 rounded-lg border border-white/[0.06] w-full sm:w-auto max-h-48 object-cover">
                             </a>
                             @endif
