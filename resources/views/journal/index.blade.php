@@ -1,59 +1,55 @@
 @extends('layouts.app')
 @section('title', 'Journal')
 ​
+@section('page-title', 'Journal')
+
 @section('content')
-<div class="max-w-6xl mx-auto px-6 py-8">
-​
-    @if(session('success'))
-    <div class="mb-5 px-4 py-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm">
-        {{ session('success') }}
-    </div>
-    @endif
-​
+<div class="max-w-6xl mx-auto px-0 sm:px-2 lg:px-6 py-2 sm:py-6">
+
     {{-- Header --}}
-    <div class="flex items-center justify-between mb-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 sm:mb-6">
         <div>
-            <h1 class="text-2xl font-semibold text-white">Journal</h1>
-            <p class="text-sm text-white/50 mt-1">Review your mindset, mistakes and lessons from every trading session.</p>
+            <h1 class="text-xl sm:text-2xl font-semibold text-white">Journal</h1>
+            <p class="text-xs sm:text-sm text-white/50 mt-1">Review your mindset, mistakes and lessons from every trading session.</p>
         </div>
         <button type="button" onclick="openEntryModal()"
-            class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium px-4 py-2 rounded-lg transition">
+            class="inline-flex items-center justify-center liquid-btn-primary text-white text-xs font-medium px-4 py-2.5 sm:py-2 rounded-xl transition w-full sm:w-auto shrink-0">
             + New Entry
         </button>
     </div>
-​
+
     {{-- Stats --}}
-    <div class="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
-        <div class="bg-white/[0.03] border border-white/[0.06] rounded-xl p-4">
-            <p class="text-[10px] uppercase tracking-[0.15em] text-white/40">Entries</p>
-            <h2 class="text-2xl font-semibold text-white mt-2">{{ $stats['entries'] }}</h2>
+    <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 mb-5">
+        <div class="stat-card liquid-glass rounded-2xl p-3.5 sm:p-4">
+            <p class="text-[10px] uppercase tracking-[0.15em] text-white/45">Entries</p>
+            <h2 class="text-xl sm:text-2xl font-semibold text-white mt-1.5 sm:mt-2">{{ $stats['entries'] }}</h2>
         </div>
-        <div class="bg-white/[0.03] border border-white/[0.06] rounded-xl p-4">
-            <p class="text-[10px] uppercase tracking-[0.15em] text-white/40">Lessons</p>
-            <h2 class="text-2xl font-semibold text-blue-400 mt-2">{{ $stats['lessons'] }}</h2>
+        <div class="stat-card liquid-glass rounded-2xl p-3.5 sm:p-4">
+            <p class="text-[10px] uppercase tracking-[0.15em] text-white/45">Lessons</p>
+            <h2 class="text-xl sm:text-2xl font-semibold text-blue-400 mt-1.5 sm:mt-2">{{ $stats['lessons'] }}</h2>
         </div>
-        <div class="bg-white/[0.03] border border-white/[0.06] rounded-xl p-4">
-            <p class="text-[10px] uppercase tracking-[0.15em] text-white/40">Mistakes Logged</p>
-            <h2 class="text-2xl font-semibold text-red-400 mt-2">{{ $stats['mistakes'] }}</h2>
+        <div class="stat-card liquid-glass rounded-2xl p-3.5 sm:p-4">
+            <p class="text-[10px] uppercase tracking-[0.15em] text-white/45">Mistakes Logged</p>
+            <h2 class="text-xl sm:text-2xl font-semibold text-red-400 mt-1.5 sm:mt-2">{{ $stats['mistakes'] }}</h2>
         </div>
-        <div class="bg-white/[0.03] border border-white/[0.06] rounded-xl p-4">
-            <p class="text-[10px] uppercase tracking-[0.15em] text-white/40">Winning Days</p>
-            <h2 class="text-2xl font-semibold text-emerald-400 mt-2">{{ $stats['winning'] }}</h2>
+        <div class="stat-card liquid-glass rounded-2xl p-3.5 sm:p-4">
+            <p class="text-[10px] uppercase tracking-[0.15em] text-white/45">Winning Days</p>
+            <h2 class="text-xl sm:text-2xl font-semibold text-emerald-400 mt-1.5 sm:mt-2">{{ $stats['winning'] }}</h2>
         </div>
     </div>
-​
+
     {{-- Entries --}}
-    <div class="bg-white/[0.03] border border-white/[0.06] rounded-xl overflow-hidden">
-        <div class="px-5 py-3 border-b border-white/[0.06]">
+    <div class="liquid-glass rounded-2xl overflow-hidden">
+        <div class="px-4 sm:px-5 py-3.5 border-b border-white/[0.08]">
             <h3 class="text-sm font-medium text-white">Journal Entries</h3>
             <p class="text-xs text-white/40 mt-1">Daily reflections and trading psychology notes.</p>
         </div>
-​
+
         @if($entries->count() > 0)
             <div class="divide-y divide-white/[0.04]">
                 @foreach($entries as $entry)
-                <div class="px-5 py-4 hover:bg-white/[0.02] transition">
-                    <div class="flex items-start justify-between gap-4">
+                <div class="px-4 sm:px-5 py-4 hover:bg-white/[0.02] transition">
+                    <div class="flex items-start justify-between gap-3 sm:gap-4">
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-2 flex-wrap">
                                 <h4 class="text-sm font-medium text-white">{{ $entry->title ?: 'Untitled entry' }}</h4>
@@ -62,11 +58,11 @@
                                 @endif
                             </div>
                             <p class="text-xs text-white/40 mt-0.5">{{ optional($entry->date)->format('d M Y') }}</p>
-​
+
                             @if($entry->image)
-                            <a href="{{ asset('storage/' . $entry->image) }}" target="_blank">
+                            <a href="{{ asset('storage/' . $entry->image) }}" target="_blank" class="block">
                                 <img src="{{ asset('storage/' . $entry->image) }}" alt="Journal image"
-                                     class="mt-3 rounded-lg border border-white/[0.06] max-h-48">
+                                     class="mt-3 rounded-lg border border-white/[0.06] w-full sm:w-auto max-h-48 object-cover">
                             </a>
                             @endif
 ​
@@ -119,7 +115,7 @@
                 <h2 class="text-lg font-semibold text-white">No journal entries yet</h2>
                 <p class="text-sm text-white/50 mt-2 max-w-sm mx-auto">Record emotions, mistakes and lessons from your trades to improve consistency.</p>
                 <button type="button" onclick="openEntryModal()"
-                        class="inline-flex mt-5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
+                        class="inline-flex mt-5 liquid-btn-primary text-white text-sm font-medium px-5 py-2.5 rounded-xl transition">
                     + Create First Entry
                 </button>
             </div>
@@ -128,9 +124,9 @@
 </div>
 ​
 {{-- New Entry Modal --}}
-<div id="entryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div class="absolute inset-0 bg-black/60" onclick="closeEntryModal()"></div>
-    <div class="relative w-full max-w-2xl bg-[#111111] border border-white/[0.08] rounded-xl p-6 max-h-[90vh] overflow-y-auto">
+<div id="entryModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="absolute inset-0 bg-black/65 backdrop-blur-xs" onclick="closeEntryModal()"></div>
+    <div class="relative w-full max-w-2xl liquid-glass liquid-sheet-enter rounded-t-3xl sm:rounded-2xl p-4 sm:p-6 max-h-[88vh] overflow-y-auto">
         <div class="flex items-center justify-between mb-4">
             <h3 class="text-base font-semibold text-white">New Journal Entry</h3>
             <button type="button" onclick="closeEntryModal()" class="text-white/40 hover:text-white text-2xl leading-none">&times;</button>
@@ -209,13 +205,13 @@
                               class="w-full bg-white/[0.03] border border-white/[0.06] rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500/50">{{ old('lessons') }}</textarea>
                 </div>
             </div>
-            <div class="flex justify-end gap-3 mt-5">
+            <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 sm:gap-3 mt-5">
                 <button type="button" onclick="closeEntryModal()"
-                        class="px-4 py-2 text-sm text-white/60 hover:text-white border border-white/[0.08] rounded-lg transition">
+                        class="w-full sm:w-auto px-4 py-2.5 sm:py-2 text-sm text-white/60 hover:text-white border border-white/[0.08] rounded-lg transition">
                     Cancel
                 </button>
                 <button type="submit"
-                        class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium px-5 py-2 rounded-lg transition">
+                        class="w-full sm:w-auto liquid-btn-primary text-white text-sm font-medium px-5 py-2.5 sm:py-2 rounded-xl transition">
                     Save Entry
                 </button>
             </div>

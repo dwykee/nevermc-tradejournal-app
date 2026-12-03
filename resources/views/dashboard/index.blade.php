@@ -7,7 +7,7 @@
 <form method="GET" action="{{ route('dashboard') }}" class="flex items-center gap-2">
     @if($accountId)<input type="hidden" name="account_id" value="{{ $accountId }}">@endif
     <select name="period" onchange="this.form.submit()"
-            class="bg-white/[0.04] border border-white/[0.08] text-white/70 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-accent/50">
+            class="liquid-pill text-white/80 text-xs sm:text-sm rounded-xl px-2.5 sm:px-3.5 py-1.5 max-w-[100px] sm:max-w-none focus:outline-none">
         <option value="7"   {{ $period=='7'   ? 'selected':'' }}>7 days</option>
         <option value="30"  {{ $period=='30'  ? 'selected':'' }}>30 days</option>
         <option value="90"  {{ $period=='90'  ? 'selected':'' }}>90 days</option>
@@ -21,7 +21,7 @@
 <form method="GET" action="{{ route('dashboard') }}">
     <input type="hidden" name="period" value="{{ $period }}">
     <select name="account_id" onchange="this.form.submit()"
-            class="bg-white/[0.04] border border-white/[0.08] text-white/70 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-accent/50">
+            class="liquid-pill text-white/80 text-xs sm:text-sm rounded-xl px-2.5 sm:px-3.5 py-1.5 max-w-[115px] sm:max-w-none truncate focus:outline-none">
         <option value="">All accounts</option>
         @foreach($accounts as $acc)
         <option value="{{ $acc->id }}" {{ $accountId == $acc->id ? 'selected':'' }}>{{ $acc->name }}</option>
@@ -34,84 +34,84 @@
 @section('content')
 
 {{-- ── Stats Grid ─────────────────────────────────────────────────────────── --}}
-<div class="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-4 gap-4 mb-6">
+<div class="grid grid-cols-2 2xl:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-6">
 
     {{-- Net PnL --}}
-    <div class="stat-card bg-surface-2 border border-white/[0.06] rounded-xl p-4 transition-colors">
-        <p class="text-xs text-white/40 mb-2">Net P&L</p>
-        <p class="text-2xl font-semibold font-mono {{ $totalNetPnl >= 0 ? 'text-win' : 'text-loss' }}">
+    <div class="stat-card liquid-glass rounded-2xl p-3.5 sm:p-4">
+        <p class="text-[11px] sm:text-xs text-white/45 mb-1.5 sm:mb-2">Net P&L</p>
+        <p class="text-lg sm:text-2xl font-semibold font-mono truncate {{ $totalNetPnl >= 0 ? 'text-win' : 'text-loss' }}">
             {{ $totalNetPnl >= 0 ? '+' : '' }}${{ number_format($totalNetPnl, 2) }}
         </p>
-        <p class="text-xs text-white/25 mt-1">after ${{ number_format($totalCommission, 2) }} commission</p>
+        <p class="text-[11px] sm:text-xs text-white/30 mt-1 truncate">after ${{ number_format($totalCommission, 2) }} commission</p>
     </div>
 
     {{-- Win Rate --}}
-    <div class="stat-card bg-surface-2 border border-white/[0.06] rounded-xl p-4 transition-colors">
-        <p class="text-xs text-white/40 mb-2">Win Rate</p>
-        <p class="text-2xl font-semibold text-white">{{ $winRate }}%</p>
-        <p class="text-xs text-white/25 mt-1">{{ $wins }}W / {{ $losses }}L of {{ $totalTrades }} trades</p>
+    <div class="stat-card liquid-glass rounded-2xl p-3.5 sm:p-4">
+        <p class="text-[11px] sm:text-xs text-white/45 mb-1.5 sm:mb-2">Win Rate</p>
+        <p class="text-lg sm:text-2xl font-semibold text-white">{{ $winRate }}%</p>
+        <p class="text-[11px] sm:text-xs text-white/30 mt-1 truncate">{{ $wins }}W / {{ $losses }}L of {{ $totalTrades }} trades</p>
     </div>
 
     {{-- Profit Factor --}}
-    <div class="stat-card bg-surface-2 border border-white/[0.06] rounded-xl p-4 transition-colors">
-        <p class="text-xs text-white/40 mb-2">Profit Factor</p>
-        <p class="text-2xl font-semibold text-white">{{ $profitFactor }}</p>
-        <p class="text-xs text-white/25 mt-1">avg win ${{ number_format($avgWin, 2) }}</p>
+    <div class="stat-card liquid-glass rounded-2xl p-3.5 sm:p-4">
+        <p class="text-[11px] sm:text-xs text-white/45 mb-1.5 sm:mb-2">Profit Factor</p>
+        <p class="text-lg sm:text-2xl font-semibold text-white">{{ $profitFactor }}</p>
+        <p class="text-[11px] sm:text-xs text-white/30 mt-1 truncate">avg win ${{ number_format($avgWin, 2) }}</p>
     </div>
 
     {{-- Max Drawdown --}}
-    <div class="stat-card bg-surface-2 border border-white/[0.06] rounded-xl p-4 transition-colors">
-        <p class="text-xs text-white/40 mb-2">Drawdown</p>
-        <p class="text-2xl font-semibold text-loss">-${{ number_format($maxDrawdown, 2) }}</p>
-        <p class="text-xs text-white/25 mt-1">worst trade -${{ number_format(abs($worstTrade), 2) }}</p>
+    <div class="stat-card liquid-glass rounded-2xl p-3.5 sm:p-4">
+        <p class="text-[11px] sm:text-xs text-white/45 mb-1.5 sm:mb-2">Drawdown</p>
+        <p class="text-lg sm:text-2xl font-semibold text-loss truncate">-${{ number_format($maxDrawdown, 2) }}</p>
+        <p class="text-[11px] sm:text-xs text-white/30 mt-1 truncate">worst trade -${{ number_format(abs($worstTrade), 2) }}</p>
     </div>
 </div>
 
 {{-- ── Row 2 Stats ─────────────────────────────────────────────────────────── --}}
-<div class="grid grid-cols-1 xl:grid-cols-3 gap-4 mb-6">
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mb-4 sm:mb-6">
 
-    <div class="stat-card bg-surface-2 border border-white/[0.06] rounded-xl p-4 transition-colors">
-        <p class="text-xs text-white/40 mb-2">Avg Trade</p>
-        <p class="text-xl font-semibold font-mono {{ $avgTradePnl >= 0 ? 'text-win' : 'text-loss' }}">
+    <div class="stat-card liquid-glass-subtle rounded-2xl p-3.5 sm:p-4">
+        <p class="text-[11px] sm:text-xs text-white/45 mb-1.5 sm:mb-2">Avg Trade</p>
+        <p class="text-base sm:text-xl font-semibold font-mono truncate {{ $avgTradePnl >= 0 ? 'text-win' : 'text-loss' }}">
             {{ $avgTradePnl >= 0 ? '+' : '' }}${{ number_format($avgTradePnl, 2) }}
         </p>
     </div>
 
-    <div class="stat-card bg-surface-2 border border-white/[0.06] rounded-xl p-4 transition-colors">
-        <p class="text-xs text-white/40 mb-2">Best Trade</p>
-        <p class="text-xl font-semibold font-mono text-win">+${{ number_format($bestTrade, 2) }}</p>
+    <div class="stat-card liquid-glass-subtle rounded-2xl p-3.5 sm:p-4">
+        <p class="text-[11px] sm:text-xs text-white/45 mb-1.5 sm:mb-2">Best Trade</p>
+        <p class="text-base sm:text-xl font-semibold font-mono text-win truncate">+${{ number_format($bestTrade, 2) }}</p>
     </div>
 
-    <div class="stat-card bg-surface-2 border border-white/[0.06] rounded-xl p-4 transition-colors">
-        <p class="text-xs text-white/40 mb-2">Current Streak</p>
+    <div class="col-span-2 sm:col-span-1 stat-card liquid-glass-subtle rounded-2xl p-3.5 sm:p-4">
+        <p class="text-[11px] sm:text-xs text-white/45 mb-1.5 sm:mb-2">Current Streak</p>
         @if($currentStreak > 0)
-        <p class="text-xl font-semibold {{ $streakType === 'win' ? 'text-win' : 'text-loss' }}">
+        <p class="text-base sm:text-xl font-semibold {{ $streakType === 'win' ? 'text-win' : 'text-loss' }}">
             {{ $currentStreak }} {{ ucfirst($streakType) }}{{ $currentStreak > 1 ? 's' : '' }}
         </p>
         @else
-        <p class="text-xl font-semibold text-white/30">—</p>
+        <p class="text-base sm:text-xl font-semibold text-white/30">—</p>
         @endif
     </div>
 </div>
 
 {{-- ── Charts Row ──────────────────────────────────────────────────────────── --}}
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4 sm:mb-6">
 
     {{-- Equity Curve - large --}}
-    <div class="lg:col-span-2 bg-surface-2 border border-white/[0.06] rounded-xl p-5">
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="text-sm font-medium text-white/80">Equity Curve</h2>
-            <span class="text-xs text-white/30">Cumulative P&L</span>
+    <div class="lg:col-span-2 liquid-glass rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3 sm:mb-4">
+            <h2 class="text-sm font-medium text-white/85">Equity Curve</h2>
+            <span class="text-xs text-white/35">Cumulative P&L</span>
         </div>
-        <div class="h-52">
+        <div class="h-44 sm:h-52">
             <canvas id="equityChart"></canvas>
         </div>
     </div>
 
     {{-- PnL by Instrument --}}
-    <div class="bg-surface-2 border border-white/[0.06] rounded-xl p-5">
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="text-sm font-medium text-white/80">By Instrument</h2>
+    <div class="liquid-glass rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3 sm:mb-4">
+            <h2 class="text-sm font-medium text-white/85">By Instrument</h2>
         </div>
         @if($pnlByInstrument->isEmpty())
         <p class="text-xs text-white/25 text-center mt-12">No data</p>
@@ -141,19 +141,19 @@
 </div>
 
 {{-- ── Daily PnL Bar chart ─────────────────────────────────────────────────── --}}
-<div class="bg-surface-2 border border-white/[0.06] rounded-xl p-5 mb-6">
-    <div class="flex items-center justify-between mb-4">
-        <h2 class="text-sm font-medium text-white/80">Daily P&L</h2>
+<div class="liquid-glass rounded-2xl p-4 sm:p-5 mb-4 sm:mb-6">
+    <div class="flex items-center justify-between mb-3 sm:mb-4">
+        <h2 class="text-sm font-medium text-white/85">Daily P&L</h2>
     </div>
-    <div class="h-40">
+    <div class="h-36 sm:h-40">
         <canvas id="dailyChart"></canvas>
     </div>
 </div>
 
 {{-- ── Recent Trades ───────────────────────────────────────────────────────── --}}
-<div class="bg-surface-2 border border-white/[0.06] rounded-xl">
-    <div class="flex items-center justify-between px-5 py-4 border-b border-white/[0.06]">
-        <h2 class="text-sm font-medium text-white/80">Recent Trades</h2>
+<div class="liquid-glass rounded-2xl overflow-hidden">
+    <div class="flex items-center justify-between px-4 sm:px-5 py-3.5 sm:py-4 border-b border-white/[0.08]">
+        <h2 class="text-sm font-medium text-white/85">Recent Trades</h2>
         <a href="{{ route('trades.index') }}" class="text-xs text-accent-light hover:text-accent transition-colors">
             View all →
         </a>
@@ -166,7 +166,32 @@
         </a>
     </div>
     @else
-    <div class="overflow-x-auto">
+    {{-- Mobile Card List --}}
+    <div class="md:hidden divide-y divide-white/[0.04]">
+        @foreach($recentTrades as $trade)
+        <a href="{{ route('trades.show', $trade->id) }}" class="block px-4 py-3.5 hover:bg-white/[0.025] transition-colors">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-sm font-medium text-white truncate">{{ $trade->instrument }}</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded font-medium shrink-0
+                        {{ $trade->direction === 'long' ? 'bg-win/10 text-win' : 'bg-loss/10 text-loss' }}">
+                        {{ strtoupper($trade->direction) }}
+                    </span>
+                </div>
+                <span class="text-sm font-mono font-medium shrink-0 {{ $trade->net_pnl >= 0 ? 'text-win' : 'text-loss' }}">
+                    {{ $trade->pnl_formatted }}
+                </span>
+            </div>
+            <div class="flex items-center justify-between gap-2 mt-1.5 text-xs text-white/40 font-mono">
+                <span>{{ $trade->entry_time->format('M d, H:i') }} · Qty {{ $trade->quantity }}</span>
+                <span>{{ number_format($trade->entry_price, 2) }} → {{ $trade->exit_price ? number_format($trade->exit_price, 2) : '—' }}</span>
+            </div>
+        </a>
+        @endforeach
+    </div>
+
+    {{-- Desktop Table --}}
+    <div class="hidden md:block overflow-x-auto">
         <table class="w-full text-sm">
             <thead>
                 <tr class="border-b border-white/[0.04]">

@@ -1,37 +1,40 @@
 @extends('layouts.app')
 @section('title', 'Trades')
 
+@section('page-title', 'Trades')
+
 @section('content')
-<div class="max-w-6xl mx-auto px-6 py-8">
+<div class="max-w-6xl mx-auto px-0 sm:px-2 lg:px-6 py-2 sm:py-6">
     {{-- Header --}}
-    <div class="flex items-center justify-between mb-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 sm:mb-6">
         <div>
-            <h1 class="text-2xl font-semibold text-white">
+            <h1 class="text-xl sm:text-2xl font-semibold text-white">
                 Trades
             </h1>
-            <p class="text-sm text-white/50 mt-1">
+            <p class="text-xs sm:text-sm text-white/50 mt-1">
                 Manage and review all your trades.
             </p>
         </div>
         <a href="{{ route('trades.create') }}"
-           class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium px-4 py-2 rounded-lg transition">
+           class="inline-flex items-center justify-center liquid-btn-primary text-white text-xs font-medium px-4 py-2.5 sm:py-2 rounded-xl transition w-full sm:w-auto">
             + Add Trade
         </a>
     </div>
 
     {{-- Tabs --}}
-    <div class="flex items-center gap-1 mb-6 border-b border-white/[0.06] pb-3">
-        <a href="{{ route('trades.index') }}"
-           class="px-3 py-1.5 text-sm rounded-lg bg-white/[0.06] text-white font-medium">List</a>
-        <a href="{{ route('trades.calendar') }}"
-           class="px-3 py-1.5 text-sm rounded-lg text-white/50 hover:text-white/80 hover:bg-white/[0.04] transition-colors">Calendar</a>
-        <a href="{{ route('trades.gallery') }}"
-           class="px-3 py-1.5 text-sm rounded-lg text-white/50 hover:text-white/80 hover:bg-white/[0.04] transition-colors">Gallery</a>
+    <div data-glass-tabs class="inline-flex items-center gap-1 mb-5 sm:mb-6 p-1 rounded-xl liquid-glass-subtle overflow-x-auto max-w-full">
+        <div class="glass-lens-indicator" aria-hidden="true"></div>
+        <a href="{{ route('trades.index') }}" data-glass-tab data-active="true"
+           class="relative z-10 px-3.5 py-1.5 text-sm rounded-lg text-white font-medium whitespace-nowrap">List</a>
+        <a href="{{ route('trades.calendar') }}" data-glass-tab
+           class="relative z-10 px-3.5 py-1.5 text-sm rounded-lg text-white/55 hover:text-white/90 transition-colors whitespace-nowrap">Calendar</a>
+        <a href="{{ route('trades.gallery') }}" data-glass-tab
+           class="relative z-10 px-3.5 py-1.5 text-sm rounded-lg text-white/55 hover:text-white/90 transition-colors whitespace-nowrap">Gallery</a>
     </div>
 
     {{-- Main Card --}}
-    <div class="bg-white/[0.03] border border-white/[0.06] rounded-xl overflow-hidden">
-        <div class="px-5 py-3 border-b border-white/[0.06]">
+    <div class="liquid-glass rounded-2xl overflow-hidden">
+        <div class="px-4 sm:px-5 py-3.5 border-b border-white/[0.08]">
             <h3 class="text-sm font-medium text-white">
                 Trade History
             </h3>
@@ -42,7 +45,36 @@
 
         @if($trades->count() > 0)
 
-            <div class="overflow-x-auto">
+            {{-- Mobile Card List --}}
+            <div class="md:hidden divide-y divide-white/[0.04]">
+                @foreach($trades as $trade)
+                <div onclick="window.location='{{ route('trades.show', $trade->id) }}'"
+                     class="px-4 py-3.5 hover:bg-white/[0.03] active:bg-white/[0.05] transition cursor-pointer">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-sm font-medium text-white truncate">{{ $trade->instrument }}</span>
+                            <span class="text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded shrink-0 {{ $trade->direction === 'long' ? 'bg-emerald-400/10 text-emerald-400' : 'bg-red-400/10 text-red-400' }}">
+                                {{ $trade->direction }}
+                            </span>
+                        </div>
+                        <span class="text-sm font-mono font-semibold shrink-0 {{ $trade->net_pnl >= 0 ? 'text-emerald-400' : 'text-red-400' }}">
+                            {{ $trade->net_pnl >= 0 ? '+' : '-' }}${{ number_format(abs($trade->net_pnl), 2) }}
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 mt-2">
+                        <div class="text-xs text-white/45 truncate">
+                            {{ optional($trade->account)->name ?? '—' }} · {{ optional($trade->entry_time)->format('d M Y, H:i') }}
+                        </div>
+                        <span class="bg-white/[0.06] text-white/70 text-[10px] px-2 py-0.5 rounded-md capitalize shrink-0">
+                            {{ $trade->status ?? 'closed' }}
+                        </span>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+
+            {{-- Desktop Table --}}
+            <div class="hidden md:block overflow-x-auto">
                 <table class="w-full">
                     <thead>
                         <tr class="border-b border-white/[0.06]">
@@ -106,7 +138,7 @@
                     Start tracking your trading performance by adding your first trade.
                 </p>
                 <a href="{{ route('trades.create') }}"
-                   class="inline-flex mt-5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
+                   class="inline-flex mt-5 liquid-btn-primary text-white text-sm font-medium px-5 py-2.5 rounded-xl transition">
                     + Create First Trade
                 </a>
             </div>
